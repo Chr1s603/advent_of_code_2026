@@ -1,6 +1,6 @@
 package aoc_2026
 
-def press(button: String, display: String): String =
+def press_internal(button: String, display: String): String =
   button match
     case d if d.matches("[0-9]") => if display == "0" then d else display + d
     case d if d.startsWith("*") => (display.toInt * d.drop(1).toInt).toString
@@ -8,6 +8,10 @@ def press(button: String, display: String): String =
     case d if d.contains("->") => display.replace(d(0), d(3))
     case "oct" => display.toInt.toOctalString
     case "bksp" => if display.length <= 1 then "0" else display.dropRight(1)
+
+def press(button: String, display: String): String =
+  val new_display = press_internal(button, display)
+  if new_display.length >= 5 then display else new_display
 
 def day_05(): (Int, Int) =
   val button_list = io.Source.fromResource("day_05.txt").mkString.split(' ').
@@ -27,6 +31,22 @@ def day_05(): (Int, Int) =
     .toSet + "0"
 
   val solution_1 = unique_combinations.iterator.map(_.toLong).sum.toInt
-  val solution_2 = 0
 
-  (solution_1, solution_2)
+  var cache = collection.mutable.HashSet[String]("0")
+  var toVisit = collection.mutable.ArrayDeque[String]("0")
+
+  while toVisit.nonEmpty do
+    val current = toVisit.removeHead()
+    val buttons = generate(1)
+    for (btn <- buttons)
+      val next_display = press(btn.mkString, current)
+      if !cache.contains(next_display) then {
+        toVisit.addOne(next_display)
+        cache.add(next_display)
+      }
+
+  val solution_2 = cache.iterator.map(_.toLong).sum.toInt
+
+
+
+  (solution_1, solution_2.toInt)
