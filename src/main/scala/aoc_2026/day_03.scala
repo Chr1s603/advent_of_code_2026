@@ -29,7 +29,8 @@ def day_03(): (Int, Int) =
       val vec = (b_x - a_x, b_y - a_y)
       val c = (a_x - vec._2, a_y + vec._1)
       val d = (c._1 + vec._1, c._2 + vec._2)
-      if c._1 < width && d._1 < width && c._2 < height && d._2 < height && c._1 >= 0 && d._1 >= 0 && c._2 >= 0 && d._2 >= 0 then
+      if c._1 < width && d._1 < width && c._2 < height && d._2 < height && c._1 >= 0 && d._1 >= 0 && c._2 >= 0 && d._2 >= 0
+      then
         if map(d._2)(d._1) == '#' && map(c._2)(c._1) == '#' then
           if vec._2 == 0 then squares_found_ay_by_equal += 1
           squares_found += 1

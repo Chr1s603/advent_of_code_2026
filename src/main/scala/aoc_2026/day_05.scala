@@ -11,13 +11,14 @@ def press(button: String, display: String): String =
 
 def day_05(): (Int, Int) =
   val button_list = io.Source.fromResource("day_05.txt").mkString.split(' ').
-    map(_.replaceAll("[\\[\\]]", ""))
+  map(_.replaceAll("[\\[\\]]", ""))
 
   def generate(n: Int): List[List[String]] =
     if n == 0 then List(Nil)
     else
       button_list.toList.flatMap { button =>
-        generate(n - 1).map(button :: _) }
+        generate(n - 1).map(button :: _)
+      }
 
   val possible_button_cmds = (1 to 3).toList.flatMap(generate)
 
